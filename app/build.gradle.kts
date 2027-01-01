@@ -51,7 +51,7 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("io.socket:socket.io-client:2.1.2") { exclude(group = "org.json", module = "json") }
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.activity:activity:1.13.0")
     implementation("androidx.core:core:1.18.0")
     testImplementation("junit:junit:4.13.2")
