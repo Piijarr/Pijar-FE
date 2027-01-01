@@ -1,0 +1,33 @@
+# Gradle & Android Studio
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+build/
+.externalNativeBuild/
+.cxx/
+captures/
+*.log
+
+# Local Firebase and signing files
+google-services.json
+*-adminsdk-*.json
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.password
+keystore.properties
+signing.properties
+.env
+.env.*
+
+# Release binaries go to GitHub Releases
+*.apk
+*.aab
+*.idsig
+*.apks
+.DS_Store
+Thumbs.db
