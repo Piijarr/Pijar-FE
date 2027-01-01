@@ -75,8 +75,9 @@ class Ui {
 
     <V extends View> V layer(FrameLayout parent, V child, int w, int h, int gravity, int x, int y) {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size(w), size(h), gravity);
-        if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.RIGHT) lp.rightMargin = dp(x);
-        else lp.leftMargin = dp(x);
+        if ((gravity & Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK) == Gravity.END)
+            lp.setMarginEnd(dp(x));
+        else lp.setMarginStart(dp(x));
         if ((gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.BOTTOM) lp.bottomMargin = dp(y);
         else lp.topMargin = dp(y);
         parent.addView(child, lp);

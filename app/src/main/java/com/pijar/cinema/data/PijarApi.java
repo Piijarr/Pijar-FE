@@ -263,7 +263,7 @@ public final class PijarApi {
                                             failure(
                                                     0,
                                                     "Tidak terhubung. Periksa internet dan coba"
-                                                        + " lagi.");
+                                                            + " lagi.");
                                         }
 
                                         @Override

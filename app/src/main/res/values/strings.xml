@@ -1,0 +1,16 @@
+<resources>
+    <string name="name_limit">Isi nama lengkap hingga 80 karakter.</string>
+    <string name="invalid_email">Masukkan email yang valid.</string>
+    <string name="invalid_password">Kata sandi minimal 6 karakter.</string>
+    <string name="connecting">Menghubungkan akun…</string>
+    <string name="no_google">Tambahkan akun Google di perangkat ini dulu.</string>
+    <string name="network_error">Periksa internet dan coba lagi.</string>
+    <string name="try_later">Terlalu banyak percobaan. Coba lagi nanti.</string>
+    <string name="email_taken">Email ini sudah terdaftar. Silakan masuk.</string>
+    <string name="weak_password">Pilih kata sandi yang lebih kuat.</string>
+    <string name="taken">Sofa sudah terisi. Pilih sofa lain.</string>
+    <string name="duo_seats">Satu sofa untuk dua orang.</string>
+    <string name="reserving">Memesan sofa…</string>
+    <string name="show_password">Tampilkan kata sandi</string>
+    <string name="email_hint">nama@email.com</string>
+</resources>

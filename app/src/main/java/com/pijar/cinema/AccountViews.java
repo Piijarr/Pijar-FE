@@ -183,17 +183,17 @@ final class AccountViews extends Screen {
         String address = email.getText().toString().trim(), pass = password.getText().toString();
         if (register && (display.isEmpty() || display.length() > 80)) {
             name.requestFocus();
-            feedback.setText("Isi nama lengkap hingga 80 karakter.");
+            feedback.setText(R.string.name_limit);
             return;
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(address).matches()) {
             email.requestFocus();
-            feedback.setText("Masukkan email yang valid.");
+            feedback.setText(R.string.invalid_email);
             return;
         }
         if (pass.length() < 6) {
             password.requestFocus();
-            feedback.setText("Kata sandi minimal 6 karakter.");
+            feedback.setText(R.string.invalid_password);
             return;
         }
         authenticate(
@@ -207,7 +207,7 @@ final class AccountViews extends Screen {
         a.busy = true;
         enable(submit, false);
         feedback.setTextColor(MUTED);
-        feedback.setText("Menghubungkan akun…");
+        feedback.setText(R.string.connecting);
         int version = a.generation;
         task.addOnCompleteListener(
                 result -> {
@@ -223,20 +223,20 @@ final class AccountViews extends Screen {
                     Exception e = result.getException();
                     if (e instanceof GetCredentialCancellationException) feedback.setText("");
                     else if (e instanceof NoCredentialException)
-                        feedback.setText("Tambahkan akun Google di perangkat ini dulu.");
+                        feedback.setText(R.string.no_google);
                     else if (e instanceof FirebaseNetworkException)
-                        feedback.setText("Periksa internet dan coba lagi.");
+                        feedback.setText(R.string.network_error);
                     else if (e instanceof FirebaseTooManyRequestsException)
-                        feedback.setText("Terlalu banyak percobaan. Coba lagi nanti.");
+                        feedback.setText(R.string.try_later);
                     else if (e instanceof FirebaseAuthUserCollisionException)
-                        feedback.setText("Email ini sudah terdaftar. Silakan masuk.");
+                        feedback.setText(R.string.email_taken);
                     else if (e instanceof FirebaseAuthWeakPasswordException)
-                        feedback.setText("Pilih kata sandi yang lebih kuat.");
+                        feedback.setText(R.string.weak_password);
                     else
                         feedback.setText(
                                 google
                                         ? "Google belum bisa terhubung. Coba lagi atau gunakan"
-                                              + " email."
+                                                + " email."
                                         : "Email atau kata sandi tidak sesuai.");
                 });
     }

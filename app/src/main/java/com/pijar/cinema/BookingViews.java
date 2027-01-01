@@ -63,7 +63,7 @@ final class BookingViews extends Screen {
                             if (a.busy || !ready) return;
                             if (occupied.contains(key)) {
                                 notice.setTextColor(ERROR);
-                                notice.setText("Sofa sudah terisi. Pilih sofa lain.");
+                                notice.setText(R.string.taken);
                                 return;
                             }
                             a.sofa = a.sofa.equals(key) ? "" : key;
@@ -134,7 +134,7 @@ final class BookingViews extends Screen {
                     occupied = taken;
                     paintSeats();
                     if (lost) {
-                        notice.setText("Sofa sudah terisi. Pilih sofa lain.");
+                        notice.setText(R.string.taken);
                         notice.setTextColor(ERROR);
                     }
                 },
@@ -157,7 +157,7 @@ final class BookingViews extends Screen {
 
     private void paintSeats() {
         if (ready) {
-            notice.setText("Satu sofa untuk dua orang.");
+            notice.setText(R.string.duo_seats);
             notice.setTextColor(MUTED);
             notice.setOnClickListener(null);
         }
@@ -206,7 +206,7 @@ final class BookingViews extends Screen {
 
     void waiting() {
         enable(continueButton, false);
-        continueButton.setText("Memesan sofa…");
+        continueButton.setText(R.string.reserving);
     }
 
     private void summary(LinearLayout card, Order order, boolean change) {

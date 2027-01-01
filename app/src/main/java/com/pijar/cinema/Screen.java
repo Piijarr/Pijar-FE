@@ -65,7 +65,12 @@ abstract class Screen extends Ui {
     TextView avatar() {
         String name = a.account.name().isEmpty() ? "P" : a.account.name();
         TextView v =
-                text(name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase(), 18, 750, INK);
+                text(
+                        name.substring(0, name.offsetByCodePoints(0, 1))
+                                .toUpperCase(java.util.Locale.ROOT),
+                        18,
+                        750,
+                        INK);
         v.setGravity(Gravity.CENTER);
         v.setBackground(box(GOLD, 26));
         action(v, "Akunku", () -> a.go(PROFILE));
